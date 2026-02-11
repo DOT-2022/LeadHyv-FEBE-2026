@@ -1,10 +1,7 @@
-import React, { useState } from 'react';
 import styled from 'styled-components';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon } from 'lucide-react';
-import { useTheme } from '../../hooks/useTheme';
+import { motion } from 'framer-motion';
 
-const HeaderContainer = styled.header<{ theme: any }>`
+export const HeaderContainer = styled.header<{ theme: any }>`
   background: ${({ theme }) => theme.colors.background};
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
   position: fixed;
@@ -15,7 +12,7 @@ const HeaderContainer = styled.header<{ theme: any }>`
   transition: all 0.3s ease;
 `;
 
-const Nav = styled.nav`
+export const Nav = styled.nav`
   max-width: 1200px;
   margin: 0 auto;
   padding: 1rem 2rem;
@@ -24,7 +21,7 @@ const Nav = styled.nav`
   align-items: center;
 `;
 
-const Logo = styled.div<{ theme: any }>`
+export const Logo = styled.div<{ theme: any }>`
   font-size: 1.5rem;
   font-weight: bold;
   color: ${({ theme }) => theme.colors.primary};
@@ -32,7 +29,7 @@ const Logo = styled.div<{ theme: any }>`
   cursor: pointer;
 `;
 
-const NavLinks = styled.div<{ theme: any; $isOpen: boolean }>`
+export const NavLinks = styled.div<{ theme: any; $isOpen: boolean }>`
   display: ${({ $isOpen }) => ($isOpen ? 'flex' : 'none')};
   flex-direction: ${({ $isOpen }) => ($isOpen ? 'column' : 'row')};
   gap: ${({ $isOpen }) => ($isOpen ? '1rem' : '2rem')};
@@ -44,7 +41,7 @@ const NavLinks = styled.div<{ theme: any; $isOpen: boolean }>`
   }
 `;
 
-const NavLink = styled.a<{ theme: any }>`
+export const NavLink = styled.a<{ theme: any }>`
   color: ${({ theme }) => theme.colors.text};
   text-decoration: none;
   font-weight: 500;
@@ -56,13 +53,13 @@ const NavLink = styled.a<{ theme: any }>`
   }
 `;
 
-const Actions = styled.div`
+export const Actions = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
 `;
 
-const Button = styled.button<{ theme: any; variant?: 'primary' | 'secondary' }>`
+export const Button = styled.button<{ theme: any; variant?: 'primary' | 'secondary' }>`
   padding: 0.5rem 1rem;
   border-radius: ${({ theme }) => theme.borderRadius.md};
   font-weight: 500;
@@ -83,7 +80,7 @@ const Button = styled.button<{ theme: any; variant?: 'primary' | 'secondary' }>`
   }
 `;
 
-const ThemeToggle = styled.button<{ theme: any }>`
+export const ThemeToggle = styled.button<{ theme: any }>`
   padding: 0.5rem;
   border-radius: ${({ theme }) => theme.borderRadius.md};
   background: transparent;
@@ -97,7 +94,7 @@ const ThemeToggle = styled.button<{ theme: any }>`
   }
 `;
 
-const MobileMenuToggle = styled.button<{ theme: any }>`
+export const MobileMenuToggle = styled.button<{ theme: any }>`
   display: none;
   background: transparent;
   border: none;
@@ -110,7 +107,7 @@ const MobileMenuToggle = styled.button<{ theme: any }>`
   }
 `;
 
-const MobileMenu = styled(motion.div)<{ theme: any }>`
+export const MobileMenu = styled(motion.div)<{ theme: any }>`
   position: absolute;
   top: 100%;
   left: 0;
@@ -124,76 +121,3 @@ const MobileMenu = styled(motion.div)<{ theme: any }>`
     display: none;
   }
 `;
-
-const Header: React.FC = () => {
-  const { theme, toggleTheme, isDark } = useTheme();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    'Dashboard',
-    'Preview', 
-    'Landing',
-    'Features',
-    'How It Works',
-    'Pricing'
-  ];
-
-  return (
-    <HeaderContainer theme={theme}>
-      <Nav>
-        <Logo theme={theme}>Leadhyv</Logo>
-        
-        <NavLinks theme={theme} $isOpen={isMobileMenuOpen}>
-          {navLinks.map((link) => (
-            <NavLink key={link} theme={theme}>
-              {link}
-            </NavLink>
-          ))}
-        </NavLinks>
-
-        <Actions>
-          <ThemeToggle theme={theme} onClick={toggleTheme}>
-            {isDark ? <Sun size={20} /> : <Moon size={20} />}
-          </ThemeToggle>
-          
-          <Button theme={theme} variant="secondary">
-            Post a Lead
-          </Button>
-          
-          <Button theme={theme} variant="primary">
-            Join as provider
-          </Button>
-          
-          <MobileMenuToggle 
-            theme={theme} 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </MobileMenuToggle>
-        </Actions>
-      </Nav>
-
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <MobileMenu
-            theme={theme}
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            <NavLinks theme={theme} $isOpen={true}>
-              {navLinks.map((link) => (
-                <NavLink key={link} theme={theme}>
-                  {link}
-                </NavLink>
-              ))}
-            </NavLinks>
-          </MobileMenu>
-        )}
-      </AnimatePresence>
-    </HeaderContainer>
-  );
-};
-
-export default Header;

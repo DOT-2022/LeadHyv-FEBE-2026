@@ -1,85 +1,19 @@
 import React from 'react';
-import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { Clock, CheckCircle, CreditCard } from 'lucide-react';
-import { useTheme } from '../../hooks/useTheme';
-
-const WhyProvidersContainer = styled.section<{ theme: any }>`
-  background: ${({ theme }) => theme.colors.background};
-  padding: 5rem 2rem;
-`;
-
-const WhyProvidersContent = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
-`;
-
-const SectionHeader = styled(motion.div)`
-  text-align: center;
-  margin-bottom: 4rem;
-`;
-
-const SectionTitle = styled.h2<{ theme: any }>`
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: ${({ theme }) => theme.colors.text};
-  
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    font-size: 2rem;
-  }
-`;
-
-const SectionSubtitle = styled.p<{ theme: any }>`
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  max-width: 600px;
-  margin: 0 auto;
-`;
-
-const FeaturesGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 3rem;
-  
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-`;
-
-const FeatureCard = styled(motion.div)<{ theme: any }>`
-  text-align: center;
-  padding: 2rem;
-`;
-
-const FeatureIcon = styled.div<{ theme: any; color: string }>`
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: ${({ color, theme }) => color + '20'};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 2rem;
-  
-  svg {
-    color: ${({ color }) => color};
-  }
-`;
-
-const FeatureTitle = styled.h3<{ theme: any }>`
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  color: ${({ theme }) => theme.colors.text};
-`;
-
-const FeatureDescription = styled.p<{ theme: any }>`
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: ${({ theme }) => theme.colors.textSecondary};
-`;
+import { useTheme } from '../../../hooks/useTheme';
+import {
+  WhyProvidersContainer,
+  WhyProvidersContent,
+  SectionHeader,
+  SectionTitle,
+  SectionSubtitle,
+  FeaturesGrid,
+  FeatureCard,
+  FeatureIcon,
+  FeatureTitle,
+  FeatureDescription,
+} from './WhyProviders.styles';
 
 const features = [
   {
@@ -96,7 +30,7 @@ const features = [
   },
   {
     title: 'Pay Only for What You Want',
-    description: 'Choose the leads that match your expertise. No subscription fees, pay only for leads you accept.',
+    description: 'Choose leads that match your expertise. No subscription fees, pay only for leads you accept.',
     icon: CreditCard,
     color: '#f59e0b'
   }
